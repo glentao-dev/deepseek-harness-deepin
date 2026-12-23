@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# DeepSeek Harness (Deepin/Linux) desktop launcher.
+# Starts the official `dsh web` server if needed, then opens it in an app window.
+set -u
+
+PREFIX="@PREFIX@"
+NODE="$PREFIX/node/bin/node"
+DSH_JS="$PREFIX/node_modules/@deepseek-ai/dsh/lib/bin.js"
+PORT="${DSH_WEB_PORT:-3081}"
+HOST="127.0.0.1"
+BASE_URL="http://$HOST:$PORT"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/deepseek-harness"
+LOG_DIR="$STATE_DIR/logs"
+LOG="$LOG_DIR/web.log"
+mkdir -p "$LOG_DIR"
+
+export PATH="$PREFIX/node/bin:$PATH"
+export DSH_HOME="${DSH_HOME:-$HOME/.dsh}"
+
+if [ ! -x "$NODE" ] || [ ! -f "$DSH_JS" ]; then
+  echo "DeepSeek Harness runtime is missing: $PREFIX" >&2
+  exit 1
+fi
+
+http_code() {
+  curl --noproxy '*' -s -m 2 -o /dev/null -w '%{http_code}' "$BASE_URL/" 2>/dev/null
+}
+
+get_token_url() {
+  if [ -f "$LOG" ]; then
+    grep -aoE "http://127\.0\.0\.1:[0-9]+/\?token=[A-Za-z0-9_-]+" "$LOG" | tail -1
+  fi
+}
+
+if [ "$(http_code)" = "000" ]; then
+  nohup "$NODE" "$DSH_JS" web --port "$PORT" --host "$HOST" --no-open >> "$LOG" 2>&1 &
+  for _ in $(seq 1 90); do
+    [ "$(http_code)" != "000" ] && break
+    sleep 0.5
+  done
+fi
+
+URL="$(get_token_url)"
+[ -z "$URL" ] && URL="$BASE_URL/"
+
+if [ "${DSH_NO_BROWSER:-0}" = "1" ]; then
+  echo "$URL"
+  exit 0
+fi
+
+# Prefer a chromeless app window with the Deepin browser.
+if command -v ll-cli >/dev/null 2>&1 && ll-cli list 2>/dev/null | grep -q 'org.deepin.browser'; then
+  nohup ll-cli run org.deepin.browser -- browser \
+    --app="$URL" --window-size=1280,860 --class=DeepSeekHarness \
+    --no-first-run --no-default-browser-check >/dev/null 2>&1 &
+  sleep 1
+  if kill -0 $! 2>/dev/null; then exit 0; fi
+fi
+
+for BROWSER in org.deepin.browser google-chrome google-chrome-stable chromium chromium-browser; do
+  if command -v "$BROWSER" >/dev/null 2>&1; then
+    exec "$BROWSER" --app="$URL" --window-size=1280,860 --class=DeepSeekHarness \
+      --no-first-run --no-default-browser-check >/dev/null 2>&1
+  fi
+done
+
+exec xdg-open "$URL" >/dev/null 2>&1

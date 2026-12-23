@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=DeepSeek Harness
+GenericName=AI Agent Harness
+Comment=DeepSeek Harness local web UI (Deepin/Linux bundle)
+Exec=@BINDIR@/deepseek-harness
+TryExec=@BINDIR@/deepseek-harness
+Icon=@ICON@
+Terminal=false
+Categories=Development;Network;
+StartupNotify=true
+StartupWMClass=DeepSeekHarness
+Keywords=AI;coding;assistant;harness;deepseek;

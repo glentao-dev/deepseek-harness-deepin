@@ -1,0 +1,6 @@
+dist/
+build/
+payload/runtime/
+*.log
+.chrome-debug-profile/
+node_modules/

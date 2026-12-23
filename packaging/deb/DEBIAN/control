@@ -1,0 +1,18 @@
+Package: deepseek-harness-deepin
+Version: @VERSION@
+Section: devel
+Priority: optional
+Architecture: amd64
+Depends: libc6 (>= 2.28), libstdc++6, ca-certificates, curl, xdg-utils
+Recommends: org.deepin.browser | chromium | google-chrome-stable | firefox
+Maintainer: glentao-dev <glentao-dev@users.noreply.github.com>
+Homepage: https://github.com/glentao-dev/deepseek-harness-deepin
+Installed-Size: @INSTALLED_SIZE@
+Description: DeepSeek Harness offline bundle for Deepin/Linux
+ Self-contained x86_64 package bundling Node.js 24.24.0 and
+ @deepseek-ai/dsh 0.3.0-rc.5. Provides a desktop launcher that starts
+ the official local web UI (dsh web) on 127.0.0.1:3081 and opens it
+ in the browser, plus the dsh CLI. No API key is bundled; configure
+ your own in Settings -> Models on first launch. User data is stored
+ in ~/.dsh. This is a community package, not an official DeepSeek
+ desktop build. Upstream: https://github.com/deepseek-ai/deepseek-harness

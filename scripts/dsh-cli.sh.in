@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec "@PREFIX@/node/bin/node" "@PREFIX@/node_modules/@deepseek-ai/dsh/lib/bin.js" "$@"

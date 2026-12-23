@@ -1,0 +1,45 @@
+DeepSeek Harness Deepin/Linux Offline Bundle
+============================================
+
+bundle_version: 0.3.0-rc.5
+source_url: https://github.com/deepseek-ai/deepseek-harness
+npm_package: @deepseek-ai/dsh
+npm_version: 0.3.0-rc.5
+node_version: 24.24.0
+target_os: Linux / Deepin
+target_arch: x86_64
+install_type_support:
+  - deb
+  - user
+  - system
+
+Components
+----------
+- payload/runtime        Node.js 24 + @deepseek-ai/dsh + npm dependencies
+- install.sh            user-level installer (no sudo)
+- install-system.sh     system-wide installer (sudo)
+- uninstall.sh          user-level uninstaller
+- uninstall-system.sh   system-wide uninstaller
+- assets/               application icons
+- scripts/              launcher and CLI templates
+- packaging/deb/        Debian package control files
+- build.sh              rebuild bundle and .deb from upstream npm
+
+Install paths
+-------------
+deb:    /opt/deepseek-harness
+        /usr/local/bin/dsh
+        /usr/local/bin/deepseek-harness
+        /usr/share/applications/deepseek-harness.desktop
+user:   ~/.local/share/deepseek-harness
+        ~/.local/bin/{dsh,deepseek-harness}
+        ~/.local/share/applications/deepseek-harness.desktop
+system: /opt/deepseek-harness
+        /usr/local/bin/{dsh,deepseek-harness}
+        /usr/share/applications/deepseek-harness.desktop
+
+Notes
+-----
+This package provides a desktop launcher around the official DSH Web UI.
+It is not the official signed Electron Desktop build for macOS/Windows.
+User data is stored in ~/.dsh and is never removed by uninstallers.
