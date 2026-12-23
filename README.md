@@ -22,7 +22,7 @@
 在本仓库的 **Releases** 页面下载：
 
 - `deepseek-harness-deepin-0.3.0-rc.5-linux-x64.tar.gz`：离线包（用户级 / 系统级脚本安装）
-- `deepseek-harness-deepin_0.3.0~rc.5_amd64.deb`：Debian/Deepin 安装包（推荐）
+- `deepseek-harness-deepin_0.3.0-rc.5_amd64.deb`：Debian/Deepin 安装包（推荐）
 - `SHA256SUMS`：校验和
 
 ## 安装
@@ -32,7 +32,7 @@
 ```bash
 # 下载 deb 与 SHA256SUMS 后
 sha256sum -c SHA256SUMS --ignore-missing
-sudo apt install ./deepseek-harness-deepin_0.3.0~rc.5_amd64.deb
+sudo apt install ./deepseek-harness-deepin_0.3.0-rc.5_amd64.deb
 ```
 
 安装到 `/opt/deepseek-harness`，并在应用菜单生成 **DeepSeek Harness** 入口。卸载：

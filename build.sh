@@ -12,7 +12,7 @@ BUILD="$ROOT/build"
 BUNDLE="$DIST/$BUNDLE_NAME"
 RUNTIME="$BUNDLE/payload/runtime"
 TARBALL="$DIST/$BUNDLE_NAME-linux-x64.tar.gz"
-DEB="$DIST/deepseek-harness-deepin_${DEB_VERSION}_amd64.deb"
+DEB="$DIST/deepseek-harness-deepin_${VERSION}_amd64.deb"
 
 mkdir -p "$DIST" "$BUILD"
 rm -rf -- "$BUNDLE" "$BUILD/deb-root"

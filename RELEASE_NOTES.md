@@ -6,7 +6,7 @@
 
 - `@deepseek-ai/dsh` **0.3.0-rc.5**（官方 npm 包）
 - Node.js **24.24.0** 与全部 npm 依赖，离线可用
-- `.deb` 安装包：`deepseek-harness-deepin_0.3.0~rc.5_amd64.deb`
+- `.deb` 安装包：`deepseek-harness-deepin_0.3.0-rc.5_amd64.deb`
 - 离线 tar.gz 包（用户级 / 系统级脚本安装）
 - Deepin 应用菜单入口、`deepseek-harness` 桌面启动器、`dsh` 命令
 
@@ -14,7 +14,7 @@
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
-sudo apt install ./deepseek-harness-deepin_0.3.0~rc.5_amd64.deb
+sudo apt install ./deepseek-harness-deepin_0.3.0-rc.5_amd64.deb
 ```
 
 或解压 tar.gz 后执行 `./install.sh`（用户级，无需 sudo）。
